@@ -15,7 +15,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#1b1a1c);--ink:light-dark(#232024,#efeaec);--soft:light-dark(#6d666b,#b3aab0);
 --line:light-dark(#e6e0e3,#3a3539);--card:light-dark(#faf7f8,#242226);--acc:light-dark(#8a5468,#d79ab0);
---blush:light-dark(#f3e6ea,#3a2a31);--fig:light-dark(#d8c9cf,#5d5056);--accink:light-dark(#ffffff,#1b1a1c);--err:light-dark(#b42318,#ff8a80)}
+--blush:light-dark(#f3e6ea,#3a2a31);--fig:light-dark(#d8c9cf,#5d5056);--top:light-dark(#ead7de,#5b3f4b);--bot:light-dark(#d6d0d3,#4a4448);--accink:light-dark(#ffffff,#1b1a1c);--err:light-dark(#b42318,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
@@ -28,7 +28,7 @@ h3{font-size:17px;margin:18px 0 6px}
 p{margin:0 0 10px}
 .lead{color:var(--soft);max-width:60ch}
 .layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start}
-.figbox{position:sticky;top:20px;background:var(--blush);border-radius:18px;padding:22px 18px}
+.figbox[hidden]{display:none}.figbox{position:sticky;top:20px;background:var(--blush);border-radius:18px;padding:22px 18px}
 .figbox small{color:var(--soft);font-size:13px}
 #fig{width:100%;height:auto;display:block;margin:6px 0}
 .sec{border-top:1px solid var(--line);padding:26px 0}
@@ -65,6 +65,10 @@ footer{color:var(--soft);font-size:13px;margin-top:36px}
 th{font-size:13px;color:var(--soft);font-weight:500;padding:6px 8px 6px 0}
 ol{padding-left:1.3em}ol li{margin:6px 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
 .scroll{overflow-x:auto}
+.more{margin-top:12px}.more>summary{color:var(--acc);font-weight:500;font-size:15px}
+.kokkaku>summary{font-size:18px}.kq{margin-top:14px}.kq p{margin:0 0 4px;font-weight:500;font-size:15px}
+.nomeasure{margin-top:14px}.nomeasure>summary{color:var(--acc);font-weight:500}
+#notes{margin:10px 0 0}#notes li{margin:6px 0}
 .sim{display:grid;grid-template-columns:260px minmax(0,1fr);gap:28px;align-items:start;margin-top:14px}
 .simfig{background:var(--blush);border-radius:16px;padding:14px 10px}
 #sim{width:100%;height:auto;display:block}
@@ -85,8 +89,8 @@ ol{padding-left:1.3em}ol li{margin:6px 0}summary{cursor:pointer;min-height:44px;
 <main class="wrap">
 <header>
 <div class="brand">ONE+ STUDIO</div>
-<h1>了解自己的身形，網購前先判斷能不能穿。</h1>
-<p class="lead">不用註冊、不用上傳照片。數據只在這個頁面計算，不會自動傳出去。</p>
+<h1>了解自己的身形</h1>
+<p class="lead">網購前，先判斷能不能穿。不用註冊、不用上傳照片，數據不會自動傳出去。</p>
 <p class="hint" style="max-width:62ch">＊本頁是身形與尺寸的參考工具，不是醫療或專業量身服務。實際購買和穿著，請依自己的穿衣習慣和想要的感覺決定，ONE+ 不承擔任何購物選擇的責任。</p>
 </header>
 
@@ -94,43 +98,51 @@ ol{padding-left:1.3em}ol li{margin:6px 0}summary{cursor:pointer;min-height:44px;
 <form id="form" novalidate>
 <section class="sec">
 <h2>關於你</h2>
-<p class="hint">暱稱讓我們在 LINE 對得上你，用 IG 帳號也可以。</p>
+
 <div class="grid">
 <div><label for="nick">暱稱或 IG 帳號</label><input id="nick" autocomplete="nickname" maxlength="40"></div>
 <div><label for="height">身高 cm</label><input id="height" type="number" inputmode="decimal" min="120" max="210" step="0.1"></div>
 <div><label for="weight">體重 kg <span class="opt">選填</span></label><input id="weight" type="number" inputmode="decimal" min="30" max="200" step="0.1"></div>
 <div><label for="usual">平常穿的尺碼</label><select id="usual"><option value="">請選擇</option><option>M</option><option>L</option><option>XL</option><option>2XL</option><option>3XL 以上</option><option>不確定</option></select></div>
-<div><label for="shoe">鞋碼 <span class="opt">選填</span></label><input id="shoe" inputmode="decimal" maxlength="10" placeholder="例如 39 或 24.5"></div>
+<div><label for="ratio">上身：下身比例 <span class="opt">選填</span></label><select id="ratio"><option value="">不確定</option><option>上身較長（約 5:5）</option><option>一般（約 4:6）</option><option>腿較長（約 3:7）</option></select><small class="hint">站直照鏡子：腰到頭頂、腰到腳底，比哪段長。</small></div>
 </div>
 </section>
 
 <section class="sec">
 <h2>量身</h2>
-<p class="hint">單位都是公分。皮尺保持水平、貼著身體但不要勒緊。胸圍量最豐滿處，腰圍量肚臍上方最細處（自然腰線），臀圍量最豐滿處。</p>
+<p class="hint">單位公分。胸、臀量最豐滿處，腰量最細處，皮尺不要勒緊。</p>
+<details class="nomeasure"><summary>不知道三圍？</summary><p class="hint">沒有皮尺，可以用充電線或繩子繞一圈，捏住長度，再拿尺量。三圍最準，尺寸檢查也需要它。想先看看的話：</p><button class="btn ghost" type="button" id="quickBtn">還沒量，先選最像我的身形</button><div class="gallery" id="picker" hidden></div></details>
 <div class="grid">
 <div><label for="bust">胸圍</label><input id="bust" type="number" inputmode="decimal" min="50" max="200" step="0.1" required></div>
 <div><label for="waist">腰圍</label><input id="waist" type="number" inputmode="decimal" min="40" max="200" step="0.1" required></div>
 <div><label for="hip">臀圍</label><input id="hip" type="number" inputmode="decimal" min="50" max="220" step="0.1" required></div>
 <div><label for="thigh">大腿圍 <span class="opt">選填，量最粗處</span></label><input id="thigh" type="number" inputmode="decimal" min="30" max="120" step="0.1"></div>
-<div><label for="calf">小腿圍 <span class="opt">選填，量最粗處</span></label><input id="calf" type="number" inputmode="decimal" min="20" max="80" step="0.1"></div>
-<div><label for="arm">上臂圍 <span class="opt">選填，量最粗處</span></label><input id="arm" type="number" inputmode="decimal" min="15" max="70" step="0.1"></div>
 <div><label for="shoulder">肩寬 <span class="opt">選填，兩邊肩點直線距離</span></label><input id="shoulder" type="number" inputmode="decimal" min="25" max="70" step="0.1"></div>
 </div>
 </section>
 
 <section class="sec">
+<details class="kokkaku"><summary><b>日本骨格診斷</b> <span class="opt">選填，約 30 秒</span></summary>
+<p class="hint">看骨架和肉感，幫你找適合的材質和版型。照鏡子憑第一印象選就好。</p>
+<div id="kq"></div>
+</details>
+</section>
+
+<section class="sec">
 <h2>買衣服最常卡在哪</h2>
-<p class="hint">可以複選。結果頁會針對你勾的地方，告訴你挑衣服時要看哪個尺寸。</p>
+<p class="hint">可複選，結果會告訴你要看哪個尺寸。</p>
 <div class="chips" id="pains"></div>
+<h3>不想露的地方</h3>
+<div class="chips" id="covers"></div>
 <h3>喜歡的穿著感</h3>
 <div class="chips" id="fits"></div>
 <div style="margin-top:16px"><label for="memo">還有想說的 <span class="opt">選填</span></label><textarea id="memo" maxlength="300" placeholder="例如：牛仔布穿了會癢、褲子常常臀圍剛好但腰太鬆"></textarea></div>
-<div class="actions"><button class="btn" type="submit">看我的身形檔案</button><button class="btn ghost" type="button" id="clear">清除重填</button></div>
+<div class="actions"><button class="btn" type="button" id="goBtn">看我的身形檔案</button><button class="btn ghost" type="button" id="clear">清除重填</button></div>
 <div class="err" id="err" role="alert"></div>
 </section>
 </form>
 
-<aside class="figbox" aria-label="即時比例圖">
+<aside class="figbox" id="figbox" aria-label="即時比例圖" hidden>
 <svg id="fig" viewBox="0 0 260 230" role="img" aria-label="胸、腰、臀圍比例"></svg>
 <div><b id="figTitle">輸入胸腰臀後，這裡會畫出你的比例</b><br><small>只畫圍度之間的比例，不代表身材好壞。</small></div>
 </aside>
@@ -138,22 +150,51 @@ ol{padding-left:1.3em}ol li{margin:6px 0}summary{cursor:pointer;min-height:44px;
 
 <section id="result" aria-live="polite">
 <div class="card">
-<small class="hint">你的身形檔案 <span class="code" id="code"></span></small>
+<small class="hint">檔案編號 <span class="code" id="code"></span>（傳給 ONE+ 時對照用）</small>
 <div class="shape" id="shapeName"></div>
 <p id="shapeDesc"></p>
-<div class="stats" id="stats"></div>
-<p class="hint" id="confidence"></p>
+<ul id="notes"></ul>
+<div id="kokkakuBox"></div>
+<p style="margin-top:12px"><a href="#checker" class="btn ghost" style="min-height:40px;padding:8px 16px;font-size:15px">直接去網購尺寸檢查 ↓</a></p>
+<details class="more"><summary>看比例數字</summary><div class="stats" id="stats"></div><p class="hint" id="confidence"></p></details>
 </div>
 
 <div class="card">
 <h2 id="simTitle">你的身形模擬圖與穿搭方向</h2>
-<p class="hint" id="simHint">依你填的尺寸畫出比例，只是示意，不是照片，也不代表身材好壞。</p>
+<p class="hint" id="simHint">示意圖，不代表身材好壞。</p>
 <div class="sim">
 <div class="simfig"><svg id="sim" viewBox="0 0 240 420" role="img" aria-label="身形模擬圖"></svg>
 <div class="chips" id="outfits" style="justify-content:center"></div></div>
-<div id="recs"></div>
+<div><div id="recs"></div><details class="more"><summary>看更多穿搭說明</summary><div id="recsMore"></div></details></div>
 </div>
 <button class="btn ghost" type="button" id="backMine" style="display:none;margin-top:14px">回到我的身形</button>
+</div>
+
+
+
+<div class="card">
+<h2>挑衣服時，先看這幾個尺寸</h2>
+<ul id="checks"></ul>
+<details class="more"><summary>看更多：你勾的困擾、可以先試的版型</summary><div id="painBox"></div>
+<h3>可以先試的版型</h3>
+<ul id="styles"></ul></details>
+<div class="note"><b>「平量」怎麼看？</b><br>衣服攤平量的寬度，乘 2 約等於整圈。肩寬、衣長、褲長不用乘 2。</div>
+</div>
+
+<div class="card" id="checker">
+<h2>網購尺寸自我檢查</h2>
+<p>把任何網店尺寸表的數字填進來。有彈性的可以填範圍，例如 <b>34-44</b>。</p>
+<div class="grid">
+<div><label for="gType">這件是</label><select id="gType"><option value="top">上衣</option><option value="outer">外套</option><option value="pants">褲子</option><option value="skirt">裙子</option><option value="dress">洋裝</option></select></div>
+<div><label for="gMode">尺寸表寫的是</label><select id="gMode"><option value="flat">平量</option><option value="full">整圈</option><option value="unsure">看不出來</option></select></div>
+<div><label for="gStretch">布料彈性</label><select id="gStretch"><option value="0">無彈性</option><option value="3">微彈</option><option value="6">有彈性</option></select></div>
+</div>
+<p class="hint" style="margin-top:8px">平量：攤平量的寬度。牛仔、西裝布通常無彈性，針織、羅紋有彈性。</p>
+<div class="grid" id="gFields"></div>
+<div class="actions"><button class="btn" type="button" id="gRun">幫我判斷</button></div>
+<div class="err" id="gErr" role="alert"></div>
+<div id="gOut"></div>
+<p class="hint" style="margin-top:16px">小提醒：只寫 F 碼（Free Size）、沒有特別標註中大尺碼的衣服，大多適合 L 號以內的身形。</p>
 </div>
 
 <div class="card">
@@ -163,77 +204,47 @@ ol{padding-left:1.3em}ol li{margin:6px 0}summary{cursor:pointer;min-height:44px;
 </div>
 
 <div class="card">
-<h2>挑衣服時，先看這幾個尺寸</h2>
-<ul id="checks"></ul>
-<div id="painBox"></div>
-<h3>可以先試的版型</h3>
-<ul id="styles"></ul>
-<div class="note"><b>商品尺寸表的「平量」怎麼看？</b><br>平量是衣服攤平後單邊的寬度，乘以 2 大約是整圈。例如腰圍平量 40 cm，整圈約 80 cm。肩寬、衣長、褲長本來就是單邊長度，不用乘 2。布料彈性、鬆緊腰頭和剪裁都會影響實際穿起來的感覺，所以身體尺寸不等於衣服尺碼。下面的自我檢查會幫你算。</div>
-</div>
-
-<div class="card" id="checker">
-<h2>網購尺寸自我檢查</h2>
-<p>看到任何一家網店的衣服，把尺寸表上的數字填進來，就能知道這件你穿起來會怎樣。上面量好的尺寸會自動帶入。</p>
-<div class="grid">
-<div><label for="gType">這件是</label><select id="gType"><option value="top">上衣、襯衫、針織</option><option value="outer">外套</option><option value="pants">褲子</option><option value="skirt">裙子</option><option value="dress">洋裝、連身褲</option></select></div>
-<div><label for="gMode">尺寸表寫的是</label><select id="gMode"><option value="flat">平量（攤平單邊）</option><option value="full">整圈</option><option value="unsure">看不出來</option></select></div>
-<div><label for="gStretch">布料彈性</label><select id="gStretch"><option value="0">無彈性（例如牛仔、西裝布、棉麻）</option><option value="3">微彈</option><option value="6">有彈性（例如針織、羅紋）</option></select></div>
-<div id="waistTypeBox"><label for="gWaistType">腰頭</label><select id="gWaistType"><option value="fixed">固定腰頭</option><option value="elastic">鬆緊腰</option></select></div>
-</div>
-<div class="grid" id="gFields"></div>
-<div class="actions"><button class="btn" type="button" id="gRun">幫我判斷</button></div>
-<div class="err" id="gErr" role="alert"></div>
-<div id="gOut"></div>
-<details style="margin-top:16px"><summary><b>網購看尺寸表的 5 個步驟</b></summary>
-<ol>
-<li>先找尺寸表，不要只看 S/M/L 或「均碼」。每家的 L 都不一樣。</li>
-<li>確認是平量還是整圈。數字比你的身體尺寸小很多，通常是平量，要乘 2。</li>
-<li>只看這件衣服最關鍵的位置：上衣看胸圍和肩寬，褲子看臀圍和大腿圍，裙子看臀圍，洋裝胸腰臀都看。腰圍可以靠鬆緊或皮帶調整，臀圍和大腿調整不了。</li>
-<li>看材質有沒有彈性。沒有彈性的衣服，一定要比身體大一些才坐得下、手抬得起來。</li>
-<li>拿家裡一件穿起來剛好的同類衣服，攤平量同一個位置，跟尺寸表比，這是最準的方法。</li>
-</ol>
-</details>
-<details style="margin-top:8px"><summary><b>這幾種情況要特別小心</b></summary>
-<ul>
-<li>只寫「均碼」或 Free size，沒有任何數字</li>
-<li>褲子、裙子沒有寫臀圍</li>
-<li>鬆緊腰只寫一個數字，沒寫拉開最大是多少</li>
-<li>模特兒身高體重和你差很多，卻只有模特兒照可以參考</li>
-<li>標示「預購、不退換」，尺寸表又不完整</li>
-</ul>
-<p class="hint">遇到這些情況，先私訊賣家，請對方量出你需要的那個位置再下單。</p>
-</details>
-</div>
-
-<div class="card">
 <h2>有喜歡 ONE+ 的商品嗎？</h2>
-<p>如果你看中 ONE+ 的任何品項，歡迎把身形檔案傳給我們，我們會依你的尺寸提供參考建議。也可以直接用上面的穿搭方向和尺寸自我檢查，自己挑選。</p>
+<p>看中 ONE+ 的品項，歡迎把身形檔案傳給我們，我們依你的尺寸給參考建議。</p>
 <div class="actions"><a class="btn" id="lineBtn" href="#" rel="noopener">傳身形檔案給 ONE+</a><button class="btn ghost" type="button" id="copyBtn">複製訊息</button><button class="btn ghost" type="button" id="editBtn">修改數據</button></div>
 <div class="status" id="status"></div>
 <details style="margin-top:10px"><summary>看看會傳出去的內容</summary><pre id="msg"></pre></details>
-<p class="hint" style="margin-top:12px">傳給我們的資料只用來提供尺寸和穿搭建議，不會提供給第三方，想刪除隨時跟我們說。我們的建議同樣僅供參考，最後的選擇由你決定。LINE 打不開的話，請按「複製訊息」，再到 LINE 搜尋 <b>@911dfxyx</b> 貼上傳送。</p>
+<p class="hint" style="margin-top:12px">資料只用於尺寸建議，不提供第三方，可隨時要求刪除。建議僅供參考，選擇由你決定。LINE 打不開，請複製訊息後搜尋 <b>@911dfxyx</b> 貼上。</p>
 </div>
 </section>
 
-<footer>ONE+ 身形檔案 · v2 · 尺寸判斷採用一般打版的參考空間，身形分類規則仍在用真實資料驗證中。</footer>
+<footer>ONE+ 身形檔案 · v3 · 尺寸判斷採用一般打版的參考空間，身形分類規則仍在用真實資料驗證中。</footer>
 </main>
 
 <script>
 {
 const LINE_ID='@911dfxyx';
-const PAINS=['腰臀落差大','大腿有肉','小腹','圓肩','手臂','胸圍撐開扣子','褲頭卡、坐下不舒服','褲長不合','腳寬難買鞋','小腿粗穿不了靴子'];
+const PAINS=['腰臀落差大','大腿有肉','小腹','圓肩','手臂','胸圍撐開扣子','褲頭卡、坐下不舒服','褲長不合'];
+const COVERS=['肚子','手臂','大腿、膝蓋','都還好'];
+const KQ=[
+['上半身的感覺',['有厚度、胸口位置偏高','比較薄、胸口位置偏低','骨架感明顯、肩膀骨頭較寬']],
+['鎖骨',['不太明顯','細細的看得到','很明顯、有骨感']],
+['手',['偏小、手掌有厚度','偏小、手掌薄','偏大、指節明顯']],
+['身體的肉感',['緊實有彈性','柔軟','不太有肉感，骨架比較明顯']],
+['穿了常被稱讚的',['簡單的 V 領、襯衫、剛好的尺寸','柔軟材質、有細節、高腰的','寬鬆大件、長版的']]];
+const KT=[{name:'直線型（ストレート）',tip:'簡單俐落的款式最適合你：V 領、剛好的尺寸、有挺度的材質（棉、羊毛），縱向的 I 字線條。裝飾太多容易顯得厚重。'},
+{name:'曲線型（ウェーブ）',tip:'柔軟材質（雪紡、針織）、高腰、讓腰線出現的 X 字線條最適合你；上衣長度在腰線附近，下身比例會拉長。'},
+{name:'骨架型（ナチュラル）',tip:'寬鬆、長版、有質感的材質（亞麻、燈芯絨、粗針織）最適合你；落肩、大一點的配件也很好駕馭。'}];
+function kokkaku(){const pick=KQ.map((_,i)=>{const c=document.querySelector(`input[name="kq${i}"]:checked`);return c?+c.value:null});
+const n=pick.filter(x=>x!==null).length;if(n<3)return null;const sc=[0,0,0];pick.forEach(x=>{if(x!==null)sc[x]++});
+const max=Math.max(...sc),top=sc.map((v,i)=>v===max?i:-1).filter(i=>i>=0);
+return top.length>1?{name:top.map(i=>KT[i].name).join('＋')+' 混合',tip:top.map(i=>KT[i].tip).join(' ')}:KT[top[0]]}
 const FITS=['寬鬆舒服','剛好不緊','合身有線條','看款式'];
 const PAIN_TIPS={
 '腰臀落差大':'褲裙以臀圍挑，再找鬆緊腰、後腰鬆緊或可調腰頭；腰空出來的部分，也可以請修改店收腰。',
 '大腿有肉':'褲子看「大腿圍」或「褲管最上方」的平量，乘 2 後要比你的大腿圍多 3 cm 以上；直筒、寬褲比窄管好穿。',
 '小腹':'褲子看「前檔長」，前檔長一點、腰頭寬一點且有彈性，坐下比較不會卡。',
 '圓肩':'看「肩寬」，不要比你的肩寬窄；落肩款或有彈性的針織，手往前伸時背後比較不會緊。',
-'手臂':'看「袖寬」的平量，乘 2 後要比你的上臂圍多 3 cm 以上；落肩袖、寬袖的活動空間比較大。',
+'手臂':'看「袖寬」的平量，乘 2 後要比手臂最粗處多 3 cm 以上；落肩袖、寬袖的活動空間比較大。',
 '胸圍撐開扣子':'有扣子的襯衫，胸圍要比你的胸圍多 8 cm 以上才不容易撐開；也可以選套頭、隱藏扣或 V 領針織。',
 '褲頭卡、坐下不舒服':'人坐下時腰圍會變大，固定腰頭的褲子，腰圍至少要比你多 2 cm；微彈或鬆緊腰會舒服很多。',
-'褲長不合':'看尺寸表的「褲長」或「內長」，拿家裡長度剛好的褲子量內側長度來比，最準。',
-'腳寬難買鞋':'量腳掌最寬處，看鞋子有沒有寫腳寬，或找標示寬楦（2E、3E）的款式。',
-'小腿粗穿不了靴子':'看靴子的「筒圍」，要比你的小腿圍多 1～2 cm 以上；有側拉鍊或鬆緊筒的比較好穿。'};
+'褲長不合':'看尺寸表的「褲長」或「內長」，拿家裡長度剛好的褲子量內側長度來比，最準。'
+};
 const FABRICS=['牛仔布','羊毛','亞麻','化纖','沒有特別'];
 const T={
 pear:{name:'下半身圍度較明顯｜梨形傾向',desc:'臀圍比胸圍大，圍度集中在下半身。這是最常見的身形之一，難買的通常不是你，是褲裙的腰臀比例做得太窄。',
@@ -258,14 +269,19 @@ styles:['襯衫洋裝','直筒褲、微喇叭褲','A 字裙','短版外套']}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function chips(box,list,name,type){box.innerHTML=list.map((t,i)=>`<label class="chip"><input type="${type}" name="${name}" value="${esc(t)}" id="${name}${i}"><span>${esc(t)}</span></label>`).join('')}
-chips($('pains'),PAINS,'pain','checkbox');chips($('fits'),FITS,'fit','radio');
+$('kq').innerHTML=KQ.map(([q,opts],i)=>`<div class="kq"><p>${i+1}. ${esc(q)}</p><div class="chips">${opts.map((o,j)=>`<label class="chip"><input type="radio" name="kq${i}" value="${j}"><span>${esc(o)}</span></label>`).join('')}</div></div>`).join('');
+chips($('pains'),PAINS,'pain','checkbox');chips($('covers'),COVERS,'cover','checkbox');chips($('fits'),FITS,'fit','radio');
 
-function classify(b,w,h){const dh=h-b,drop=Math.min(b,h)-w;
+// 身形分類：依 FFIT（Simmons, Istook & Devarajan 2004）公式換算公分，
+// 並依中大尺碼研究（Sokolowski & Bettencourt）先檢查腰腹為主的情況。只用胸腰臀，沒有上臀圍，所以不分 spoon。
+function classify(b,w,h){const I=2.54,bh=b-h,hb=h-b,bw=b-w,hw=h-w;
 if(w>=Math.max(b,h)-5)return'middle';
-if(Math.abs(dh)<=6&&drop>=16)return'hourglass';
-if(dh>=10&&h-w>=14)return'pear';
-if(dh<=-10&&b-w>=14)return'upper';
-if(Math.max(b,w,h)-Math.min(b,w,h)<=15&&drop<14)return'rectangle';
+if(bh<=1*I&&hb<3.6*I&&(bw>=9*I||hw>=10*I))return'hourglass';
+if(hb>=3.6*I&&hb<10*I&&hw>=9*I)return'pear';
+if(bh>1*I&&bh<10*I&&bw>=9*I)return'upper';
+if(hb>=3.6*I&&hw<9*I)return'pear';
+if(bh>=3.6*I&&bw<9*I)return'upper';
+if(hb<3.6*I&&bh<3.6*I&&bw<9*I&&hw<10*I)return'rectangle';
 return'mixed'}
 function borderline(b,w,h){const s=new Set();for(const x of[-2,0,2])for(const y of[-2,0,2])for(const z of[-2,0,2])s.add(classify(b+x,w+y,h+z));return s.size>1}
 const num=id=>{const v=parseFloat($(id).value);return Number.isFinite(v)?v:null};
@@ -280,37 +296,51 @@ fig.innerHTML=rows.map(([n,v,y])=>{const wd=v?Math.max(30,200*v/Math.max(max,1))
 return `<rect x="${x}" y="${y}" width="${wd}" height="34" rx="17" fill="var(--acc)" opacity="${v?0.85:0.18}"></rect>`+
 `<text x="${130}" y="${y+22}" text-anchor="middle" font-size="14" font-weight="700" fill="var(--accink)">${n}${v?' '+esc(v):''}</text>`}).join('');
 $('figTitle').textContent=ok?T[classify(b,w,h)].name:'輸入胸腰臀後，這裡會畫出你的比例';
+$('figbox').hidden=!(b||w||h);
 }
 ['bust','waist','hip'].forEach(id=>$(id).addEventListener('input',draw));
 
 function code(){const d=new Date(),p=n=>String(n).padStart(2,'0');const r=Array.from({length:3},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random()*24)]).join('');return `OP-${p(d.getMonth()+1)}${p(d.getDate())}-${r}`}
 let current=null;
 
-function build(){
-const err=$('err');err.textContent='';
-const b=num('bust'),w=num('waist'),h=num('hip');
-if(!b||!w||!h){err.textContent='胸圍、腰圍、臀圍是必填，請確認三項都有填。';return}
-if(b<50||w<40||h<50||b>200||w>200||h>220){err.textContent='數字看起來不太對，請確認單位是公分。';return}
-const key=classify(b,w,h),t=T[key],border=borderline(b,w,h);
+let quick=null;
+function personalNotes(){const out=[];const ht=num('height'),r=$('ratio').value;
+if(ht&&ht>=170)out.push('身高較高：看衣長、褲長、袖長的數字，一般款在你身上會比較短，短版很容易露肚，可以找加長款，褲子看「內長」。');
+if(ht&&ht<=155)out.push('身高較嬌小：長版外套、長裙要看衣長和裙長，太長會蓋住比例；褲子可能需要修改褲長。');
+if(r.startsWith('上身較長'))out.push('上身較長：高腰褲裙，上衣半紮或剛好到腰，下身比例會拉長。');
+if(r.startsWith('腿較長'))out.push('腿較長：中腰、長版上衣和長外套都很適合你。');
+if(covered('肚子'))out.push('不想露肚子：上衣選剛好到褲頭或蓋過褲頭的長度，避開短版；不喜歡紮進也沒關係。');
+if(covered('手臂'))out.push('不想露手臂：選五分袖以上、落肩袖，或外搭薄外套。');
+if(covered('大腿、膝蓋'))out.push('不想露腿：裙子選過膝、中長版，褲子選寬褲或直筒褲。');
+return out}
+function render(key,border,m){const t=T[key];
 current=current||code();
-$('code').textContent=current;
-$('shapeName').textContent=t.name;$('shapeDesc').textContent=t.desc;
-const stats=[['胸臀差',(h-b).toFixed(1)+' cm'],['腰臀差',(h-w).toFixed(1)+' cm'],['胸腰差',(b-w).toFixed(1)+' cm'],['腰臀比',(w/h).toFixed(2)]];
+$('code').textContent=current+(quick?'（未量三圍）':'');
+$('shapeName').textContent=t.name+(quick?'（自選）':'');$('shapeDesc').textContent=t.desc;
+const notes=personalNotes();const kk=kokkaku();
+$('kokkakuBox').innerHTML=kk?`<div class="note"><b>骨格：${esc(kk.name)}</b><br>${esc(kk.tip)}<br><small class="hint">身形看三圍比例，決定尺寸怎麼挑；骨格看骨架和肉感，決定材質和版型，兩個結果不一樣是正常的。自我判斷僅供參考。</small></div>`:'';
+$('notes').innerHTML=notes.map(x=>`<li>${esc(x)}</li>`).join('');
+if(quick){$('stats').innerHTML='';$('confidence').textContent='你還沒量三圍，這是依你選的身形給的方向。想知道網購的衣服能不能穿，需要三圍。'}
+else{const{bust:b,waist:w,hip:h}=m;const stats=[['胸臀差',(h-b).toFixed(1)+' cm'],['腰臀差',(h-w).toFixed(1)+' cm'],['胸腰差',(b-w).toFixed(1)+' cm'],['腰臀比',(w/h).toFixed(2)]];
 $('stats').innerHTML=stats.map(([n,v])=>`<div class="stat"><small>${n}</small><b>${esc(v)}</b></div>`).join('');
-$('confidence').textContent=(border?'你的數據接近分類的邊界，量的時候差個 1、2 公分就可能換類別，所以選尺寸時會以實際數字為準。':'這是依胸腰臀圍度做的初步分類。')+'分類規則還在用真實資料驗證中，不代表骨架或專業身形診斷。';
-showSim(key,{height:num('height'),bust:b,waist:w,hip:h,thigh:num('thigh'),calf:num('calf'),arm:num('arm'),shoulder:num('shoulder')},true);
+$('confidence').textContent=(border?'你的數據接近分類的邊界，選尺寸時以實際數字為準。':'這是依胸腰臀做的初步分類。')+'分類參考國外服裝研究常用的 FFIT 身形公式，只用三個數字，不是專業身形診斷。'}
+showSim(key,m,true);
 $('checks').innerHTML=t.checks.map(x=>`<li>${esc(x)}</li>`).join('');
 $('styles').innerHTML=t.styles.map(x=>`<li>${esc(x)}</li>`).join('');
 {const ps=checked('pain');$('painBox').innerHTML=ps.length?'<h3>你勾的地方，挑衣服時這樣看</h3><ul>'+ps.map(p=>`<li><b>${esc(p)}</b>：${esc(PAIN_TIPS[p]||'')}</li>`).join('')+'</ul>':''}
 const v=id=>{const x=$(id).value.trim();return x||'—'};
 const n=id=>{const x=num(id);return x?x:'—'};
-const pains=checked('pain'),fit=checked('fit'),fab=checked('fabric');
+const pains=checked('pain'),fit=checked('fit'),cov=checked('cover');
 const msg=[`【ONE+ 身形檔案 ${current}】`,
 `暱稱：${v('nick')}`,
 `身高／體重：${n('height')} cm／${n('weight')} kg`,
-`平常尺碼：${v('usual')}　鞋碼：${v('shoe')}`,
-`胸／腰／臀：${b}／${w}／${h} cm`,
-`大腿／小腿／上臂／肩寬：${n('thigh')}／${n('calf')}／${n('arm')}／${n('shoulder')} cm`,
+`平常尺碼：${v('usual')}`,
+`三圍：${quick?'未量（自選身形）':'已量'}`,
+`胸／腰／臀：${quick?'—／—／—':m.bust+'／'+m.waist+'／'+m.hip} cm`,
+`大腿／肩寬：${n('thigh')}／${n('shoulder')} cm`,
+`上下身比例：${$('ratio').value||'—'}`,
+`骨格：${kk?kk.name:'—'}`,
+`不想露的地方：${cov.join('、')||'—'}`,
 `身形：${t.name}${border?'（接近邊界）':''}`,
 `常卡的地方：${pains.join('、')||'—'}`,
 `喜歡的穿著感：${fit.join('')||'—'}`,
@@ -323,131 +353,158 @@ $('result').style.display='block';
 $('result').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 save();
 }
-$('form').addEventListener('submit',e=>{e.preventDefault();try{build()}catch(x){$('err').textContent='計算時發生錯誤，請重新整理後再試。'}});
+function build(){
+const err=$('err');err.textContent='';
+const b=num('bust'),w=num('waist'),h=num('hip');
+if(!b||!w||!h){if(quick){render(quick,false,{...SAMPLE[quick],height:num('height')});return}err.scrollIntoView({block:'center'});err.textContent='請填胸圍、腰圍、臀圍。不知道三圍，可以點上面的「不知道三圍？」先選身形。';return}
+if(b<50||w<40||h<50||b>200||w>200||h>220){err.textContent='數字看起來不太對，請確認單位是公分。';return}
+quick=null;
+render(classify(b,w,h),borderline(b,w,h),{height:num('height'),bust:b,waist:w,hip:h,thigh:num('thigh'),shoulder:num('shoulder')});
+}
+const run=()=>{try{build()}catch(x){$('err').textContent='計算時發生錯誤，請重新整理後再試。'}};
+$('goBtn').addEventListener('click',run);
+$('form').addEventListener('submit',e=>{e.preventDefault();run()});
+$('form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();run()}});
 $('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('status').textContent='已複製，到 LINE 貼上傳送就完成。'}catch(x){$('status').textContent='這個瀏覽器不能自動複製，請展開下方內容，長按全選複製。';$('msg').parentElement.open=true}});
 $('editBtn').addEventListener('click',()=>{$('form').scrollIntoView({behavior:'smooth'});$('bust').focus()});
-$('clear').addEventListener('click',()=>{$('form').reset();current=null;$('result').style.display='none';try{localStorage.removeItem('oneplus-bodyfit')}catch(x){}draw()});
+$('clear').addEventListener('click',()=>{$('form').reset();current=null;quick=null;$('result').style.display='none';try{localStorage.removeItem('oneplus-bodyfit')}catch(x){}draw()});
 
-const FIELDS=['nick','height','weight','usual','shoe','bust','waist','hip','thigh','calf','arm','shoulder','memo'];
-function save(){try{const d={};FIELDS.forEach(f=>d[f]=$(f).value);d.pain=checked('pain');d.fit=checked('fit');d.fabric=checked('fabric');d.code=current;localStorage.setItem('oneplus-bodyfit',JSON.stringify(d))}catch(x){}}
-function load(){try{const d=JSON.parse(localStorage.getItem('oneplus-bodyfit')||'null');if(!d)return;FIELDS.forEach(f=>{if(d[f]!=null)$(f).value=d[f]});['pain','fit','fabric'].forEach(n=>(d[n]||[]).forEach(v=>{const i=[...document.querySelectorAll(`input[name="${n}"]`)].find(x=>x.value===v);if(i)i.checked=true}));current=d.code||null}catch(x){}}
-$('form').addEventListener('change',()=>{save();if(simState.mine&&simState.m===simState.mine.m)renderSim()});
+const FIELDS=['nick','height','weight','usual','ratio','bust','waist','hip','thigh','shoulder','memo'];
+function save(){try{const d={};FIELDS.forEach(f=>d[f]=$(f).value);d.pain=checked('pain');d.fit=checked('fit');d.cover=checked('cover');d.kq=KQ.map((_,i)=>{const c=document.querySelector(`input[name="kq${i}"]:checked`);return c?c.value:null});d.code=current;localStorage.setItem('oneplus-bodyfit',JSON.stringify(d))}catch(x){}}
+function load(){try{const d=JSON.parse(localStorage.getItem('oneplus-bodyfit')||'null');if(!d)return;FIELDS.forEach(f=>{if(d[f]!=null)$(f).value=d[f]});['pain','fit','cover'].forEach(n=>(d[n]||[]).forEach(v=>{const i=[...document.querySelectorAll(`input[name="${n}"]`)].find(x=>x.value===v);if(i)i.checked=true}));(d.kq||[]).forEach((v,i)=>{if(v!==null){const el=document.querySelector(`input[name="kq${i}"][value="${v}"]`);if(el)el.checked=true}});current=d.code||null}catch(x){}}
+$('form').addEventListener('change',()=>{save();if(simState.key)renderSim()});
 
 /* ---------- 身形模擬圖 ---------- */
 const REC={
-pear:{design:'領口有變化（方領、一字領、船領）、肩部有結構，腰線落在自然腰。',cut:'A 字裙、斜裁裙、直筒寬褲、腰部有剪接的洋裝。',fabric:'下身選有垂墜感的材質（天絲、雪紡、羊毛混紡）；褲子選微彈，比硬挺的無彈牛仔好穿。',watch:'褲裙以臀圍、大腿圍為準，腰頭鬆可以靠鬆緊或皮帶調整。',outfits:[['短上衣＋A 字裙',{top:'short',bottom:'aline'}],['合身上衣＋寬褲',{top:'regular',bottom:'wide'}]]},
+pear:{design:'領口有變化（方領、船領）、肩部有結構，重點是讓腰線出現。',cut:'A 字裙、斜裁裙、直筒寬褲、腰部有剪接的洋裝。',fabric:'下身選有垂墜感的材質（天絲、雪紡、羊毛混紡）；褲子選微彈，比硬挺的無彈牛仔好穿。',watch:'褲裙以臀圍、大腿圍為準，腰頭鬆可以靠鬆緊或皮帶調整。',outfits:[['上衣到腰線＋過膝 A 字裙',{top:'tuck',bottom:'aline'}],['合身上衣＋寬褲',{top:'regular',bottom:'wide'}]]},
 hourglass:{design:'V 領、裹身、腰帶或腰部抽繩，讓腰線被看見。',cut:'裹身洋裝、收腰上衣、直筒裙、鉛筆裙。',fabric:'有彈性或有垂墜的材質；太硬挺的布在腰部容易空出一塊。',watch:'胸前扣子會不會撐開、腰頭合時臀部夠不夠。',outfits:[['裹身洋裝',{dress:'wrap'}],['合身上衣＋直筒裙',{top:'regular',bottom:'straightskirt',v:true}]]},
 upper:{design:'V 領、開領、開襟，肩線簡潔不加墊肩。',cut:'A 字裙、百褶裙、寬褲，下襬展開的洋裝。',fabric:'上身選薄軟、有彈性的材質；厚挺的布料在胸前會撐開。',watch:'胸圍、肩寬、袖口寬度，有扣子的上衣看胸前扣合。',outfits:[['V 領上衣＋A 字裙',{top:'regular',bottom:'aline',v:true}],['V 領上衣＋寬褲',{top:'regular',bottom:'wide',v:true}]]},
 rectangle:{design:'腰部有細節（腰帶、抽繩、剪接），或乾脆走俐落的 H 字線條。',cut:'襯衫洋裝、H 字洋裝、直筒褲、打褶西裝褲。',fabric:'有一點挺度的材質能撐出線條，例如棉、斜紋布、西裝布。',watch:'合身款式的胸圍和腰圍都要有活動空間。',outfits:[['襯衫洋裝＋腰帶',{dress:'shirt'}],['直筒上衣＋直筒褲',{top:'long',bottom:'straight'}]]},
 middle:{design:'腰線拉高到胸下，或用長版開襟做出縱向線條；腰部不束緊。',cut:'高腰 A 字洋裝、直筒上衣、直筒寬褲、可調腰頭的褲款。',fabric:'有垂墜、不貼身的材質（天絲、有厚度的針織）；太薄透的布會貼在腰腹。',watch:'腰頭高度、坐下時腰腹的空間。',outfits:[['高腰 A 字洋裝',{dress:'empire'}],['長版開襟＋直筒褲',{top:'regular',bottom:'straight',cardigan:true}]]},
 mixed:{design:'先從簡單的領口和直線條開始，再依喜好加腰線。',cut:'襯衫洋裝、直筒褲、A 字裙。',fabric:'微彈、有垂墜的材質最不挑身形。',watch:'每件都直接用胸腰臀對照尺寸表。',outfits:[['襯衫洋裝',{dress:'shirt'}],['直筒上衣＋寬褲',{top:'long',bottom:'wide'}]]}
 };
-const SAMPLE={pear:{bust:92,waist:80,hip:108,thigh:63},hourglass:{bust:102,waist:80,hip:104,thigh:60},upper:{bust:106,waist:88,hip:96,thigh:56},rectangle:{bust:94,waist:86,hip:98,thigh:57},middle:{bust:100,waist:98,hip:103,thigh:60}};
+const SHORTS={pear:['上衣到腰線＋A 字短裙',{top:'tuck',bottom:'shortskirt'}],hourglass:['合身上衣＋A 字短裙',{top:'tuck',bottom:'shortskirt',v:true}],upper:['V 領上衣＋寬管短褲',{top:'regular',bottom:'shorts',v:true}],rectangle:['直筒上衣＋寬管短褲',{top:'long',bottom:'shorts'}],middle:['蓋過褲頭的上衣＋高腰短褲',{top:'regular',bottom:'shorts'}],mixed:['上衣到腰線＋A 字短裙',{top:'tuck',bottom:'shortskirt'}]};
+const SHORT_TIP='A 字、寬管的版型下襬離開大腿，走路不會往上捲；長度從膝上一個手掌開始最好入門；裡面加安全褲，可以防大腿內側摩擦。';
+const SAMPLE={pear:{bust:92,waist:80,hip:108,thigh:63},hourglass:{bust:104,waist:80,hip:106,thigh:60},upper:{bust:106,waist:88,hip:96,thigh:56},rectangle:{bust:94,waist:86,hip:98,thigh:57},middle:{bust:100,waist:98,hip:103,thigh:60}};
+const WAIST_TIP='腰線不一定要紮進：半紮、剛好到褲頭的中短版、有腰身剪裁的上衣，或繫一條腰帶都可以，選自己穿起來舒服的。';
 const FITTXT={'寬鬆舒服':'你喜歡寬鬆：關鍵位置算出來是「合身」時，可以考慮大一號。','剛好不緊':'你喜歡剛好不緊：算出來「偏緊」就選大一號，「合身」或「舒適」都可以。','合身有線條':'你喜歡合身：算出來「寬鬆」時，可以看看小一號。','看款式':'你看款式決定：寬鬆的版型照原本尺碼，合身的版型以「合身」為目標。'};
 function catmull(p){let d=`M${p[0][0].toFixed(1)},${p[0][1].toFixed(1)}`;const n=p.length;
 for(let i=0;i<n;i++){const p0=p[(i-1+n)%n],p1=p[i],p2=p[(i+1)%n],p3=p[(i+2)%n];
 d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)},${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)},${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)},${p2[1].toFixed(1)}`}return d+'Z'}
 const mir=pts=>pts.concat(pts.slice().reverse().map(([x,y])=>[-x,y]));
 function geom(m){const ht=m.height&&m.height>130?m.height:160,S=2.6*160/ht,hw=c=>c/2.8*S/2;
-const b=hw(m.bust),w=hw(m.waist),h=hw(m.hip),sh=m.shoulder?m.shoulder*S/2:Math.max(b*1.18,hw(m.bust*1.3)),
+const avg=(m.bust+m.waist+m.hip)/3,amp=c=>avg+(c-avg)*1.45;
+const b=hw(amp(m.bust)),w=hw(amp(m.waist)),h=hw(amp(m.hip)),sh=m.shoulder?m.shoulder*S/2:Math.max(b*1.18,hw(m.bust*1.3)),
 legW=m.thigh?m.thigh/2.9*S:h*0.62,calfW=m.calf?m.calf/3.1*S:legW*0.62,armW=m.arm?m.arm/3.1*S:Math.max(9,b*0.3);
 const outer=h*0.97,ti=Math.max(1.2,outer-legW),lc=(outer+ti)/2,kc=lc*0.8,kw=legW*0.3,cc=kc*0.95,ac=kc*0.85;
 return{b,w,h,sh,legW,calfW,armW,outer,ti,kc,kw,cc,ac}}
 function bodyPath(g){const{b,w,h,sh,outer,ti,kc,kw,cc,calfW,ac}=g;
-return catmull(mir([[8,64],[11,74],[sh,82],[b*0.97,102],[b,116],[b*0.95,130],[w,162],[(w+h)/2+2,184],[h,204],[outer,226],[kc+kw+1,300],[cc+calfW/2,336],[ac+calfW*0.26,392],[ac+calfW*0.3,404],[ac-calfW*0.3,404],[ac-calfW*0.26,392],[cc-calfW*0.45,336],[kc-kw,300],[ti,228],[0.6,220]]))}
+return catmull(mir([[8,64],[11,74],[sh*0.6,78],[sh,86],[b*0.97,102],[b,116],[b*0.95,130],[w,162],[(w+h)/2+2,184],[h,204],[outer,226],[kc+kw+1,300],[cc+calfW/2,336],[ac+calfW*0.26,392],[ac+calfW*0.3,404],[ac-calfW*0.3,404],[ac-calfW*0.26,392],[cc-calfW*0.45,336],[kc-kw,300],[ti,228],[0.6,220]]))}
 const X=110;
 function garments(g,o){const{b,w,h,sh,outer,kc,kw,ac,calfW}=g;const out=[];const A='var(--acc)',B='var(--ink)';
-const lin=p=>"M"+p.map(([x,y])=>x.toFixed(1)+","+y.toFixed(1)).join(" L")+"Z";const poly=(pts,fill,op)=>`<path d="${lin(mir(pts))}" stroke="${fill}" stroke-width="2" stroke-linejoin="round" fill="${fill}" opacity="${op}" transform="translate(${X},0)"/>`;
+const lin=p=>"M"+p.map(([x,y])=>x.toFixed(1)+","+y.toFixed(1)).join(" L")+"Z";const poly=(pts,fill,op)=>`<path d="${lin(mir(pts))}" stroke="${fill}" stroke-width="2" stroke-linejoin="round" fill="${fill}" transform="translate(${X},0)"/>`;
 const hipAt=y=>y<=162?w:y<=204?w+(h-w)*(y-162)/42:h;
 if(o.bottom==='wide')out.push(poly([[w+2,160],[h+4,204],[outer+5,240],[outer+6,396],[1.5,396],[1.5,226]],B,0.82));
 if(o.bottom==='straight')out.push(poly([[w+2,160],[h+3,204],[outer+2,236],[kc+kw+6,300],[ac+calfW*0.45,396],[Math.max(1.5,ac-calfW*0.5),396],[Math.max(1.5,kc-kw-3),300],[1.5,226]],B,0.82));
-if(o.bottom==='aline')out.push(poly([[w+2,160],[h+4,206],[h*1.38,292],[0,292]],B,0.82).replace('Z"','Z"'));
-if(o.bottom==='straightskirt')out.push(poly([[w+2,160],[h+3,204],[h+3,286],[0,286]],B,0.82));
+if(o.bottom==='aline')out.push(poly([[w+2,160],[h+4,206],[h*1.42,332],[0,332]],B,0.82).replace('Z"','Z"'));
+if(o.bottom==='shortskirt')out.push(poly([[w+2,160],[h+4,206],[h*1.3,262],[0,262]],B,0.82));
+if(o.bottom==='shorts')out.push(poly([[w+2,160],[h+4,204],[outer+8,256],[1.5,256],[1.5,228]],B,0.82));
+if(o.bottom==='straightskirt')out.push(poly([[w+2,160],[h+3,204],[h+4,328],[0,328]],B,0.82));
 const top=y=>{const pts=[[10,70],[sh+1,80],[sh+9,84],[sh+12,108],[b*0.98+3,110],[b+3,118],[hipAt(Math.min(y,162))+4,Math.min(y,162)]];if(y>162)pts.push([hipAt(y)+5,y]);pts.push([0,y]);return pts};
-const topEnd={short:150,regular:200,long:222}[o.top];
+const topEnd={tuck:164,short:150,regular:200,long:222}[o.top];
 if(o.top)out.push(poly(top(topEnd),A,0.9));
-if(o.dress==='wrap'){out.push(poly(top(162),A,0.9));out.push(poly([[w+3,160],[h+5,206],[h*1.35,300],[0,300]],A,0.9));out.push(`<path d="M${X-w-2},163 L${X+w+2},163" stroke="var(--accink)" stroke-width="2" opacity=".7"/><path d="M${X-9},71 L${X+6},160" stroke="var(--accink)" stroke-width="1.5" opacity=".7"/>`)}
-if(o.dress==='shirt'){out.push(poly([[9,68],[sh+1,80],[sh+9,84],[sh+12,110],[b+4,116],[w+7,162],[h+7,206],[h+12,296],[0,296]],A,0.9));out.push(`<rect x="${X-w-8}" y="158" width="${2*w+16}" height="7" rx="3" fill="var(--ink)" opacity=".75"/><path d="M${X},70 L${X},296" stroke="var(--accink)" stroke-width="1" opacity=".6"/>`)}
-if(o.dress==='empire'){out.push(poly([[10,70],[sh+1,80],[sh+9,84],[sh+12,108],[b+3,118],[b+2,128]],A,0.9));out.push(poly([[b+1,126],[h+10,206],[h*1.36,298],[0,298]],A,0.9));out.push(`<path d="M${X-b-2},127 L${X+b+2},127" stroke="var(--accink)" stroke-width="2" opacity=".7"/>`)}
+if(o.dress==='wrap'){out.push(poly(top(162),A,0.9));out.push(poly([[w+3,160],[h+5,206],[h*1.4,334],[0,334]],A,0.9));out.push(`<path d="M${X-w-2},163 L${X+w+2},163" stroke="var(--accink)" stroke-width="2" opacity=".7"/><path d="M${X-9},71 L${X+6},160" stroke="var(--accink)" stroke-width="1.5" opacity=".7"/>`)}
+if(o.dress==='shirt'){out.push(poly([[9,68],[sh+1,80],[sh+9,84],[sh+12,110],[b+4,116],[w+7,162],[h+7,206],[h+14,334],[0,334]],A,0.9));out.push(`<rect x="${X-w-8}" y="158" width="${2*w+16}" height="6" rx="2" fill="var(--ink)"/><path d="M${X},70 L${X},334" stroke="var(--accink)" stroke-width="1" opacity=".6"/>`)}
+if(o.dress==='empire'){out.push(poly([[10,70],[sh+1,80],[sh+9,84],[sh+12,108],[b+3,118],[b+2,128]],A,0.9));out.push(poly([[b+1,126],[h+10,206],[h*1.42,336],[0,336]],A,0.9));out.push(`<path d="M${X-b-2},127 L${X+b+2},127" stroke="var(--accink)" stroke-width="2" opacity=".7"/>`)}
 if(o.v)out.push(`<path d="M${X-10},70 L${X},98 L${X+10},70Z" fill="var(--blush)"/>`);
 if(o.cardigan){const c=pts=>`<path d="${catmull(pts)}" fill="var(--ink)" opacity=".55" transform="translate(${X},0)"/>`;
 for(const s of[1,-1])out.push(c([[s*9,70],[s*(sh+3),80],[s*(sh+13),86],[s*(sh+14),130],[s*(h+9),206],[s*(h+9),250],[s*Math.max(10,w*0.45),250],[s*12,120]]))}
 return out.join('')}
 function figure(m,o){const g=geom(m);
-const arm=(s)=>`<path d="M${X+s*(g.sh-g.armW*0.15)},88 L${X+s*(Math.max(g.h,g.b)+g.armW*0.55)},252" stroke="var(--fig)" stroke-width="${g.armW.toFixed(1)}" stroke-linecap="round"/>`;
-return `<g>${arm(1)}${arm(-1)}<circle cx="${X}" cy="38" r="24" fill="var(--fig)"/><path d="${bodyPath(g)}" fill="var(--fig)" transform="translate(${X},0)"/>${o?garments(g,o):''}</g>`}
+const armPts=(s,yEnd,extra)=>{const aw=g.armW+extra,ex=Math.max(g.b,g.w)+aw*0.55,wx=Math.max(g.h,g.b)+aw*0.6,
+pts=[[g.sh-aw*0.2,84],[g.sh+aw*0.45,96],[ex+aw*0.5,168],[wx+aw*0.42,Math.min(yEnd,246)],[wx-aw*0.42,Math.min(yEnd,246)],[ex-aw*0.5,168],[g.sh-aw*0.75,104]];
+if(yEnd>246)pts.splice(4,0,[wx+aw*0.3,yEnd],[wx-aw*0.3,yEnd]);return pts.map(([x,y])=>[s*x,y])};
+const armPath=(s,yEnd,extra,fill,op=1)=>`<path d="${catmull(armPts(s,yEnd,extra))}" fill="${fill}" transform="translate(${X},0)"/>`;
+const arm=s=>armPath(s,262,0,'var(--fig)');
+const longSleeve=o&&(o.cardigan||covered('手臂'));
+const sc=o&&o.cardigan?'var(--ink)':'var(--acc)';
+const sleeve=s=>armPath(s,238,3,sc,o&&o.cardigan?.55:.9);
+const head=`<circle cx="${X}" cy="38" r="24" fill="var(--fig)"/>`;
+return `<g>${arm(1)}${arm(-1)}<path d="${bodyPath(g)}" fill="var(--fig)" transform="translate(${X},0)"/>${head}${o?garments(g,o):''}${longSleeve?sleeve(1)+sleeve(-1):''}</g>`}
+function covered(x){return [...document.querySelectorAll('input[name="cover"]:checked')].some(i=>i.value===x)}
 let simState={key:null,m:null,mine:null,oi:0};
 function showSim(key,m,mine){simState={key,m,mine:mine?{key,m}:simState.mine,oi:0};renderSim()}
-function renderSim(){const{key,m,oi}=simState,r=REC[key],t=T[key];
-$('outfits').innerHTML=r.outfits.map(([n],i)=>`<label class="chip"><input type="radio" name="outfit" value="${i}" ${i===oi?'checked':''}><span>${esc(n)}</span></label>`).join('');
-$('sim').innerHTML=figure(m,r.outfits[oi][1]);
+function renderSim(){const{key,m}=simState,r=REC[key],t=T[key];
+const list=covered('大腿、膝蓋')?r.outfits:r.outfits.concat([SHORTS[key]]);if(simState.oi>=list.length)simState.oi=0;const oi=simState.oi;const isShort=list[oi]===SHORTS[key];
+$('outfits').innerHTML=list.map(([n],i)=>`<label class="chip"><input type="radio" name="outfit" value="${i}" ${i===oi?'checked':''}><span>${esc(n)}</span></label>`).join('');
+$('sim').innerHTML=figure(m,list[oi][1]);
 const isMine=simState.mine&&simState.mine.m===m;
 $('simTitle').textContent=isMine?'你的身形模擬圖與穿搭方向':`${t.name}（示意尺寸）`;
 $('backMine').style.display=isMine||!simState.mine?'none':'';
 const fit=checked('fit')[0];
 $('recs').innerHTML=(isMine?'':`<p class="hint">示意尺寸：胸 ${m.bust}／腰 ${m.waist}／臀 ${m.hip} cm</p>`)+
-[['設計重點',r.design],['版型',r.cut],['材質',r.fabric],['選尺寸要多看',r.watch]].concat(isMine&&fit?[['依你的穿著感',FITTXT[fit]]]:[]).map(([a,b])=>`<div class="rec"><b>${esc(a)}</b>${esc(b)}</div>`).join('');
+(isShort?[['短裙短褲怎麼穿',SHORT_TIP]]:[['版型',r.cut]]).concat(['pear','hourglass','rectangle'].includes(key)?[['腰線怎麼出現',WAIST_TIP]]:[]).concat(isMine&&fit?[['依你的穿著感',FITTXT[fit]]]:[]).map(([a,b])=>`<div class="rec"><b>${esc(a)}</b>${esc(b)}</div>`).join('');
+$('recsMore').innerHTML=[['設計重點',r.design],['材質',r.fabric],['選尺寸要多看',r.watch]].map(([a,b])=>`<div class="rec"><b>${esc(a)}</b>${esc(b)}</div>`).join('');
 document.querySelectorAll('.gal').forEach(el=>el.setAttribute('aria-pressed',String(!isMine&&el.dataset.k===key)))}
 $('outfits').addEventListener('change',e=>{simState.oi=+e.target.value;renderSim()});
 $('backMine').addEventListener('click',()=>{if(simState.mine){simState.key=simState.mine.key;simState.m=simState.mine.m;simState.oi=0;renderSim()}});
 $('gallery').innerHTML=Object.entries(SAMPLE).map(([k,m])=>`<button type="button" class="gal" data-k="${k}" aria-pressed="false"><svg viewBox="0 0 240 420" aria-hidden="true">${figure(m,null)}</svg><span>${esc(T[k].name.split('｜').pop())}</span></button>`).join('');
 $('gallery').addEventListener('click',e=>{const el=e.target.closest('.gal');if(!el)return;const k=el.dataset.k;simState.key=k;simState.m=SAMPLE[k];simState.oi=0;renderSim();$('sim').parentElement.scrollIntoView({behavior:'smooth',block:'center'})});
 
+$('quickBtn').addEventListener('click',()=>{const p=$('picker');p.hidden=!p.hidden;if(!p.hidden&&!p.innerHTML)p.innerHTML=Object.entries(SAMPLE).map(([k,m])=>`<button type="button" class="gal" data-k="${k}"><svg viewBox="0 0 240 420" aria-hidden="true">${figure(m,null)}</svg><span>${esc(T[k].name.split('｜').pop())}</span></button>`).join('')});
+$('picker').addEventListener('click',e=>{const el=e.target.closest('.gal');if(!el)return;quick=el.dataset.k;['bust','waist','hip'].forEach(id=>$(id).value='');draw();render(quick,false,{...SAMPLE[quick],height:num('height')})});
+
 /* ---------- 網購尺寸自我檢查 ---------- */
 // [part id, label, body field, circumference?]
-const PARTS={bust:['胸圍','bust',true],waist:['腰圍','waist',true],hip:['臀圍','hip',true],thigh:['大腿圍（褲管最上方）','thigh',true],shoulder:['肩寬','shoulder',false],arm:['袖寬（袖子最寬處）','arm',true]};
-const NEED={top:['bust','shoulder','arm'],outer:['bust','shoulder','arm'],pants:['waist','hip','thigh'],skirt:['waist','hip'],dress:['bust','waist','hip']};
+const PARTS={bust:['胸圍','bust',true],waist:['腰圍','waist',true],hip:['臀圍','hip',true],thigh:['大腿圍（褲管最上方）','thigh',true],shoulder:['肩寬','shoulder',false]};
+const NEED={top:['bust','shoulder'],outer:['bust','shoulder'],pants:['waist','hip','thigh'],skirt:['waist','hip'],dress:['bust','waist','hip']};
 const KEY={top:'bust',outer:'bust',pants:'hip',skirt:'hip',dress:'hip'};
 // 衣服比身體多幾公分：[穿不下以下, 偏緊以下, 合身以下, 舒適以下, 以上寬鬆]（無彈性時的參考值）
-const EASE={top:{bust:[0,4,10,18],arm:[0,3,7,12]},outer:{bust:[4,8,14,24],arm:[2,5,9,14]},
+const EASE={top:{bust:[0,4,10,18]},outer:{bust:[4,8,14,24]},
 pants:{waist:[0,1,4,7],hip:[0,3,8,14],thigh:[0,3,7,12]},skirt:{waist:[0,1,4,7],hip:[0,3,8,16]},
 dress:{bust:[0,4,10,18],waist:[0,2,6,12],hip:[0,3,8,16]}};
 const LV=['可能穿不下','偏緊','合身','舒適','寬鬆'];
-function renderFields(){const t=$('gType').value;$('waistTypeBox').style.display=(t==='pants'||t==='skirt')?'':'none';
-const elastic=$('gWaistType').value==='elastic'&&(t==='pants'||t==='skirt');
+function renderFields(){const t=$('gType').value;
 $('gFields').innerHTML=NEED[t].map(p=>{const[l,,circ]=PARTS[p];
-if(p==='waist'&&elastic)return `<div><label for="g_waist">腰圍 平放時</label><input id="g_waist" type="number" inputmode="decimal" step="0.1"></div><div><label for="g_waistMax">腰圍 拉開最大 <span class="opt">選填</span></label><input id="g_waistMax" type="number" inputmode="decimal" step="0.1"></div>`;
-return `<div><label for="g_${p}">${l}${circ?'':' <span class="opt">單邊長度</span>'}${p==='arm'||p==='shoulder'?' <span class="opt">選填</span>':''}</label><input id="g_${p}" type="number" inputmode="decimal" step="0.1"></div>`}).join('');
+return `<div><label for="g_${p}">${l}${circ?'':' <span class="opt">單邊長度</span>'}${p==='shoulder'?' <span class="opt">選填</span>':''}</label><input id="g_${p}" inputmode="decimal" placeholder="${circ?'例如 50 或 34-44':'例如 38'}"></div>`}).join('');
 $('gOut').innerHTML='';$('gErr').textContent=''}
-['gType','gWaistType'].forEach(id=>$(id).addEventListener('change',renderFields));
+$('gType').addEventListener('change',renderFields);
 renderFields();
-
+function parseVal(s){s=(s||'').replace(/[～~—–至到]/g,'-').replace(/\s/g,'');const m=s.match(/^(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?$/);if(!m)return null;const lo=+m[1],hi=m[2]?+m[2]:null;return hi&&hi>lo?{lo,hi}:{lo,hi:null}}
 function level(ease,b){let i=0;while(i<4&&ease>=b[i])i++;return i}
 function gRun(){
-const t=$('gType').value,mode=$('gMode').value,shift=+$('gStretch').value,elastic=$('gWaistType').value==='elastic'&&(t==='pants'||t==='skirt');
+const t=$('gType').value,mode=$('gMode').value,shift=+$('gStretch').value;
 const err=$('gErr');err.textContent='';
-const rows=[],missing=[];let worst=4,keyLv=null;
+const rows=[],missing=[];let worst=4,keyLv=null,bad=false;
 for(const p of NEED[t]){
-const[l,bf,circ]=PARTS[p];const g=parseFloat(($('g_'+p)||{}).value);const body=num(bf);
-if(!Number.isFinite(g)){if(p===KEY[t])missing.push(l);continue}
+const[l,bf,circ]=PARTS[p];const raw=($('g_'+p)||{}).value;const pv=parseVal(raw);const body=num(bf);
+if(!pv){if(raw&&raw.trim())bad=true;if(p===KEY[t])missing.push(l);continue}
 if(!body){rows.push([l,'—','你還沒有填這個位置的身體尺寸，往上補填就能比對。',null]);continue}
-let full=g;if(circ&&mode==='flat')full=g*2;
-if(circ&&mode==='unsure')full=(g<body*0.75)?g*2:g;
-if(p==='shoulder'){const d=full-body;const lv=d<-2?1:d<=3?2:3;const txt=d<-2?`比你的肩寬窄 ${(-d).toFixed(1)} cm，肩線會往內縮，手往前伸時背後可能緊。`:d<=3?'肩線大約落在你的肩點，合身。':`比你的肩寬多 ${d.toFixed(1)} cm，屬於落肩的效果，正常。`;
-rows.push([l,`${full.toFixed(1)}／你 ${body}`,txt,lv]);if(lv<worst)worst=lv;continue}
-if(p==='waist'&&elastic){const max=parseFloat(($('g_waistMax')||{}).value);const fmax=Number.isFinite(max)?(mode==='full'?max:max*2):null;
-let lv,txt;if(fmax!==null){if(body>fmax){lv=0;txt=`你的腰圍超過拉開最大值 ${(body-fmax).toFixed(1)} cm，腰頭拉不過去。`}else if(body<full){lv=4;txt='鬆緊平放時就比你的腰大，腰會鬆，可以靠綁帶或皮帶調整。'}else{lv=fmax-body<3?1:2;txt=lv===1?'在鬆緊範圍內，但接近拉開的最大值，會有勒感。':'在鬆緊範圍內，穿得上。'}}
-else{lv=body<=full+8?2:1;txt=`沒有拉開最大值可以比。你的腰圍比平放大 ${(body-full).toFixed(1)} cm，一般鬆緊大約能拉開 6～10 cm，${lv===2?'大概可以':'可能會緊'}，最好請賣家量拉開的尺寸。`}
-rows.push([l+'（鬆緊）',`${full.toFixed(1)}／你 ${body}`,txt,lv]);if(lv<worst)worst=lv;continue}
-const b=EASE[t][p].map(x=>x-shift);const ease=full-body;const lv=level(ease,b);
-const say={0:`比你的身體還小 ${Math.abs(ease).toFixed(1)} cm${shift?'，就算有彈性也很勉強':''}。`,
-1:`只多 ${ease.toFixed(1)} cm，穿得上但會緊${p==='waist'?'，坐下或吃飽可能卡':p==='hip'||p==='thigh'?'，坐下、蹲下會繃':'，手抬起來會拉扯'}。`,
-2:`多 ${ease.toFixed(1)} cm，貼身合身。`,3:`多 ${ease.toFixed(1)} cm，有活動空間，穿起來舒服。`,
-4:`多 ${ease.toFixed(1)} cm，${p==='waist'?'腰會鬆，可以靠皮帶調整':'是寬鬆的版型'}。`}[lv];
-rows.push([l,`${full.toFixed(1)}／你 ${body}`,say,lv]);if(lv<worst)worst=lv;if(p===KEY[t])keyLv=lv}
+const conv=x=>circ&&(mode==='flat'||(mode==='unsure'&&x<body*0.75))?x*2:x;
+const full=conv(pv.lo),fhi=pv.hi?conv(pv.hi):null;
+const shown=fhi?`${full.toFixed(1)}-${fhi.toFixed(1)}／你 ${body}`:`${full.toFixed(1)}／你 ${body}`;
+if(p==='shoulder'){const d=full-body;const lv=d<-2?1:d<=3?2:3;const txt=d<-2?`比你的肩寬窄 ${(-d).toFixed(1)} cm，手往前伸時背後可能緊。`:d<=3?'肩線大約落在你的肩點，合身。':`比你的肩寬多 ${d.toFixed(1)} cm，屬於落肩，正常。`;
+rows.push([l,shown,txt,lv]);if(lv<worst)worst=lv;continue}
+const b=EASE[t][p].map(x=>x-shift);const ease=full-body;let lv=level(ease,b),txt;
+if(fhi&&lv<=1){if(body>fhi){lv=0;txt=`你的尺寸超過最大值 ${(body-fhi).toFixed(1)} cm，穿不上。`}else{lv=fhi-body<3?1:2;txt=lv===1?'在彈性範圍內，但接近最大值，會有勒感。':'在彈性範圍內，穿得上。'}}
+else txt={0:`比你的身體還小 ${Math.abs(ease).toFixed(1)} cm${shift?'，就算有彈性也很勉強':''}。`,
+1:`只多 ${ease.toFixed(1)} cm，穿得上但會緊${p==='waist'?'，坐下可能卡':p==='hip'||p==='thigh'?'，坐下、蹲下會繃':'，手抬起來會拉扯'}。`,
+2:`多 ${ease.toFixed(1)} cm，貼身合身。`,3:`多 ${ease.toFixed(1)} cm，有活動空間。`,
+4:`多 ${ease.toFixed(1)} cm，${p==='waist'?'腰會鬆，可以靠皮帶調整':'寬鬆版型'}。`}[lv];
+rows.push([l,shown,txt,lv]);if(lv<worst)worst=lv;if(p===KEY[t])keyLv=lv}
+if(bad){err.textContent='數字格式看不懂，請填一個數字，或像 34-44 這樣的範圍。';return}
 if(!rows.length){err.textContent='請至少填一個尺寸表上的數字。';return}
 let verdict,vtxt;
-if(worst===0){verdict='這件可能穿不下';vtxt='有位置比你的身體還小。除非賣家確認有足夠彈性，不建議下單，可以看看大一號。'}
-else if(worst===1){verdict='穿得上，但有地方偏緊';vtxt='看看下面標示偏緊的位置，可以接受貼身就沒問題，想舒服一點就選大一號。'}
-else{verdict='這件你可以穿';vtxt=keyLv===4?'關鍵位置偏寬鬆，如果想要合身一點，可以看看小一號。':'關鍵位置都有足夠空間。'}
+if(worst===0){verdict='這件可能穿不下';vtxt='有位置比你的身體還小，建議看大一號。'}
+else if(worst===1){verdict='穿得上，但有地方偏緊';vtxt='可以接受貼身就沒問題，想舒服一點選大一號。'}
+else{verdict='這件你可以穿';vtxt=keyLv===4?'關鍵位置偏寬鬆，想合身一點可以看小一號。':'關鍵位置都有足夠空間。'}
 const fp=checked('fit')[0];
-if(worst>0&&keyLv!==null&&fp){if(fp==='寬鬆舒服'&&keyLv<=2)vtxt+=' 不過你喜歡寬鬆，這件的關鍵位置算起來是合身，可以考慮大一號。';else if(fp==='剛好不緊'&&keyLv===1)vtxt+=' 你喜歡剛好不緊，建議大一號。';else if(fp==='合身有線條'&&keyLv===4)vtxt+=' 你喜歡合身，這件偏寬鬆，可以看看小一號。'}
-if(missing.length)vtxt+=` 尺寸表沒有寫${missing.join('、')}，這是這類衣服最關鍵的位置，下單前請先問賣家。`;
-if(mode==='unsure')vtxt+=' 你選了「看不出來」，系統是依數字大小猜的，結果僅供參考。';
+if(worst>0&&keyLv!==null&&fp){if(fp==='寬鬆舒服'&&keyLv<=2)vtxt+=' 你喜歡寬鬆，可以考慮大一號。';else if(fp==='剛好不緊'&&keyLv===1)vtxt+=' 你喜歡剛好不緊，建議大一號。';else if(fp==='合身有線條'&&keyLv===4)vtxt+=' 你喜歡合身，可以看小一號。'}
+if(missing.length)vtxt+=` 沒有填${missing.join('、')}，這是這類衣服最關鍵的位置，結果可能不完整。`;
 $('gOut').innerHTML=`<div class="note" style="margin-top:18px"><div class="shape" style="font-size:22px">${esc(verdict)}</div><p>${esc(vtxt)}</p></div>`+
 `<div class="scroll" style="margin-top:12px"><table class="stack" style="width:100%;border-collapse:collapse"><thead><tr><th style="text-align:left">位置</th><th style="text-align:right">衣服／身體 cm</th><th style="text-align:left">判斷</th></tr></thead><tbody>`+
 rows.map(([l,v,txt,lv])=>`<tr style="border-top:1px solid var(--line)"><td style="padding:10px 8px 10px 0">${esc(l)}</td><td style="padding:10px 8px;text-align:right;white-space:nowrap">${esc(v)}</td><td style="padding:10px 0"><b>${lv===null?'':esc(LV[lv])}</b> ${esc(txt)}</td></tr>`).join('')+
-`</tbody></table></div><p class="hint" style="margin-top:10px">判斷用的是一般打版的參考空間，不同剪裁會有差異。結果僅供參考，實際穿起來還是以你自己的感覺為準。</p>`;
+`</tbody></table></div><p class="hint" style="margin-top:10px">僅供參考，實際穿起來以你自己的感覺為準。</p>`;
 }
 $('gRun').addEventListener('click',()=>{try{gRun()}catch(x){$('gErr').textContent='計算時發生錯誤，請確認數字後再試。'}});
 
